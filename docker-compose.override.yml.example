@@ -1,0 +1,28 @@
+version: '3.8'
+
+# Example docker-compose override to mount existing host configurations
+# Rename this file to docker-compose.override.yml to enable
+# WARNING: Only enable if you trust the container with your config files
+
+services:
+  ai-agent:
+    volumes:
+      # Mount existing host configurations (read-only)
+      # Uncomment the lines below to use your existing tool configurations
+
+      # GitHub CLI configuration
+      # - ~/.config/gh:/home/aiuser/.config/gh:ro
+
+      # Cursor configuration
+      # - ~/.config/cursor:/home/aiuser/.config/cursor:ro
+      # - ~/.cursor:/home/aiuser/.cursor:ro
+
+      # Claude Code configuration
+      # - ~/.config/claude:/home/aiuser/.config/claude:ro
+      # - ~/.anthropic:/home/aiuser/.anthropic:ro
+
+      # GitHub Copilot configuration
+      # - ~/.config/github-copilot:/home/aiuser/.config/github-copilot:ro
+
+      # Additional GitHub data
+      # - ~/.github:/home/aiuser/.github:ro

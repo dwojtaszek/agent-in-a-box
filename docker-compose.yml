@@ -1,0 +1,49 @@
+version: '3.8'
+
+services:
+  ai-agent:
+    build:
+      context: .
+      args:
+        USER_UID: ${CONTAINER_USER_UID:-1000}
+        USER_GID: ${CONTAINER_USER_GID:-1000}
+    image: ai-agent-docker
+    container_name: ${PROJECT_NAME:-ai-agent}-dev
+    volumes:
+      - ./:/workspace:rw
+      - ai-agent-config:/home/aiuser/.config
+      - ai-agent-cache:/home/aiuser/.cache
+      - ai-agent-anthropic:/home/aiuser/.anthropic
+      - ai-agent-github:/home/aiuser/.github
+      - ai-agent-cursor:/home/aiuser/.cursor
+      - ai-agent-local:/home/aiuser/.local
+    environment:
+      - ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY}
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+      - GITHUB_TOKEN=${GITHUB_TOKEN}
+      - DISABLE_FIREWALL=${DISABLE_FIREWALL:-false}
+      - NODE_ENV=${NODE_ENV:-production}
+    stdin_open: true
+    tty: true
+    mem_limit: ${MEMORY_LIMIT:-8g}
+    cpus: ${CPU_LIMIT:-4}
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    cap_add:
+      - NET_ADMIN  # Only if firewall needed
+
+volumes:
+  ai-agent-config:
+    driver: local
+  ai-agent-cache:
+    driver: local
+  ai-agent-anthropic:
+    driver: local
+  ai-agent-github:
+    driver: local
+  ai-agent-cursor:
+    driver: local
+  ai-agent-local:
+    driver: local

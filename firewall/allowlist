@@ -1,0 +1,18 @@
+# Network Firewall Allowlist
+# Add domains that AI agents should be able to access
+# One domain per line, supports wildcards
+
+# API endpoints
+api.anthropic.com
+api.openai.com
+api.github.com
+github.com
+cursor.com
+
+# Package registries
+registry.npmjs.org
+pypi.org
+
+# Add your custom domains here
+# api.yourservice.com
+# *.yourdomain.com
